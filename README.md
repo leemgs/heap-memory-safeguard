@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/repo-logo.svg" alt="heap-memory-safeguard logo" width="100%">
+</p>
+
 # Heap Memory Safeguard (HMS)
 
 **HMS** is an OS-level framework that co-locates runtime heap telemetry with
