@@ -45,6 +45,9 @@ def _simulate_series(workload_fn, controller: HMPController | None):
     }
 
 def run_all(alpha=0.35, theta1=0.12, theta2=0.18, rss_limit_mb=1024.0, seed=7):
+    # _simulate_series draws its noise from the global NumPy RNG; seed it so that
+    # the same --seed gives identical results (as documented in README.md).
+    np.random.seed(seed)
     workloads = {
         "W1": Telemetry(seed=seed).workload_w1,
         "W2": Telemetry(seed=seed+1).workload_w2,

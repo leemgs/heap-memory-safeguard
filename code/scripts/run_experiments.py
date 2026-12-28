@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-import argparse, os, json
+import argparse, os, json, sys
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+
+# Make the `hmp` package (in code/) importable when run as `python scripts/run_experiments.py`.
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from hmp.evaluation import run_all
 
 def ensure_dir(d):
