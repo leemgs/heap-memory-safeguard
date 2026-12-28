@@ -14,19 +14,24 @@ This repository provides a **self-contained simulation** and scripts to **reprod
 ## Repo Layout
 
 ```
-hmp-repro/
+code/
 ├─ hmp/
 │  ├─ __init__.py
 │  ├─ telemetry.py      # synthetic workloads (W1..W4)
 │  ├─ tagging.py        # hardware tagging proxy
 │  ├─ memcg.py          # memcg-like reclaim proxy
-│  └─ controller.py     # HMS policy (α, θ₁, θ₂)
+│  ├─ controller.py     # HMS policy (α, θ₁, θ₂)
+│  ├─ evaluation.py     # Baseline vs HMS runs and metrics (run_all)
+│  ├─ bridge.py         # user-space bridge to /dev/hmp_ctl
+│  └─ kernel/           # out-of-tree kernel module scaffold
 ├─ scripts/
 │  └─ run_experiments.py
-├─ data/                # (optional) place raw/exported data here
+├─ tests/
+│  └─ test_reproducibility.py
 ├─ results/
 │  ├─ figures/          # generated figures
 │  └─ metrics/          # generated CSVs
+├─ trigger_variants.c   # decision-signal variants (same as ../paper/tools/)
 ├─ requirements.txt
 ├─ LICENSE.md
 └─ README.md
