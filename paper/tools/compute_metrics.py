@@ -75,26 +75,37 @@ def psi_summary(run):
 def p99_frame_ms(run, frames_file):
     """Parse `dumpsys gfxinfo <pkg> framestats` for per-frame total time.
     framestats rows are CSV with nanosecond timestamps; frame time =
-    (FRAME_COMPLETED - INTENDED_VSYNC). Column layout can vary by Android
-    version; adjust indices if needed."""
+    (FRAME_COMPLETED - INTENDED_VSYNC). Resolve columns from the repeated
+    PROFILEDATA headers rather than assuming that the last column is a timestamp.
+    """
     path = os.path.join(run, frames_file)
     if not os.path.exists(path):
         return None
     durations = []
-    for line in open(path):
-        line = line.strip()
-        if not line or not line[0].isdigit() or "," not in line:
-            continue
-        parts = line.split(",")
-        try:
-            vals = [int(p) for p in parts if p.strip().lstrip("-").isdigit()]
-            # INTENDED_VSYNC is col 1, FRAME_COMPLETED is the last large ns value.
-            intended = vals[1]; completed = vals[-1]
-            ms = (completed - intended) / 1e6
-            if 0 < ms < 1000:
-                durations.append(ms)
-        except (IndexError, ValueError):
-            continue
+    indices = None
+    with open(path, newline="") as f:
+        for parts in csv.reader(f):
+            if not parts:
+                continue
+            names = [p.strip().replace("_", "").lower() for p in parts]
+            if names[0] == "flags":
+                indices = None
+                if "intendedvsync" in names and "framecompleted" in names:
+                    indices = (names.index("intendedvsync"), names.index("framecompleted"))
+                continue
+            if parts[0].strip() == "---PROFILEDATA---":
+                indices = None
+                continue
+            if indices is None:
+                continue
+            try:
+                intended = int(parts[indices[0]])
+                completed = int(parts[indices[1]])
+                ms = (completed - intended) / 1e6
+                if 0 < ms < 1000:
+                    durations.append(ms)
+            except (IndexError, ValueError):
+                continue
     if not durations:
         return None
     durations.sort()

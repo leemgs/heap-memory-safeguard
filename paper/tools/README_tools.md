@@ -51,8 +51,11 @@ Use the same clock as the trace (`CLOCK_MONOTONIC`) so timestamps align with PSI
 
 ## Notes / caveats to adjust on your platform
 - ART GC slice names vary; tune the `GLOB '*GC*'` filters in `trace_queries.sql`.
-- `gfxinfo framestats` column order changes across Android versions; verify the
-  `intended_vsync`/`frame_completed` indices in `compute_metrics.py::p99_frame_ms`.
+- `gfxinfo framestats` column order changes across Android versions;
+  `compute_metrics.py::p99_frame_ms` resolves IntendedVsync and FrameCompleted
+  from each Flags header. Rows without a recognized header are ignored.
+  Run the synthetic parser tests with `python3 -m unittest discover -s paper/tools/tests`
+  from the repository root.
 - `pgsteal_*` in `/proc/vmstat` is summed across zones/nodes; that is intended.
 - PSI sampling needs a PSI-enabled kernel; the `some avg10` threshold (default 20%)
   is a starting point — calibrate it against a known stall on your device.
