@@ -53,8 +53,9 @@ It also builds unchanged on the ACM Overleaf "acmart" template.
    experiments the previous reviewers asked for. Fill in the numbers/tables and delete
    the notes before submitting. To hide all notes at once, redefine in `main.tex`:
    `\renewcommand{\authoraction}[1]{}`.
-4. **One incomplete reference.** BibTeX warns that entry `TC_10045641` has no volume/number.
-   Add those fields in `reference-data.bib` for a clean camera-ready.
+4. **One incomplete reference (resolved 2026-12-31).** Entry `TC_10045641` used to lack volume/number
+   (BibTeX warning); it now carries the final issue data (vol. 75, no. 4, pp. 1276–1290, 2026) and the
+   bibliography builds with no BibTeX warnings. See `docs/reference_audit_2026-12-31.md`.
 
 ## Notes on length
 
