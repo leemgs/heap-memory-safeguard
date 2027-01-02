@@ -15,6 +15,8 @@ This repository contains the research paper (ACM TECS format), a reproducible
 Python simulation artifact, an out-of-tree kernel-module scaffold, on-device
 measurement tools, and a slide deck.
 
+> 📊 **Docs & visual dashboard:** [docs/README.md](docs/README.md) — architecture, results and reproducibility charts generated from this repository's own data.
+
 > Naming: the system is **HMS** (Heap Memory Safeguard). The former name HMP
 > (Heap Memory Protector) survives in the Python package `hmp`, the kernel module
 > `hmp_kmod` and the device `/dev/hmp_ctl`.
