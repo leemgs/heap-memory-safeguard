@@ -2,6 +2,10 @@
 
 > Supporting documentation for the HMS manuscript (ACM TECS submission, `paper/`). Today it holds one reference audit that tells authors and reviewers whether all 21 references are real and correct — and where a cited paper may not fit the sentence that cites it.
 
+![HMS reference audit dashboard: 21 of 21 references verified, 17 exact with no change, 4 fixed, 0 fabricated or retracted](figures/reference-audit-dashboard.svg)
+
+<sub>📊 Reference-audit dashboard (<a href="figures/make_figures.py"><code>figures/make_figures.py</code></a>): KPIs quoted from the audit §1/§2; breakdowns 산출 from its §4/§6/§7 rows. Per-entry status: <a href="reference_audit_2026-12-31.md#status-board--every-entry-grouped-by-outcome">status board</a>.</sub>
+
 ## At a glance
 
 | Item | Value | Source |
@@ -30,6 +34,7 @@ flowchart LR
 | Document | What it contains | Date | Read it when |
 |---|---|---|---|
 | [reference_audit_2026-12-31.md](reference_audit_2026-12-31.md) | Live Crossref / OpenAlex / doi.org / IEEE Xplore check of all 21 references, before/after corrections, build verification, discrepancies resolved without change, citation-fit notes | 2026-12-31 | before submission or revision, or when a reviewer questions a citation |
+| [figures/reference-audit-dashboard.svg](figures/reference-audit-dashboard.svg) | One-picture dashboard of the audit (KPI cards, outcome donut, outcome by journal, entries per verification source); regenerate with [`make_figures.py`](figures/make_figures.py) | 2027-01-02 | for a 10-second status check, or to reuse in slides |
 | [`../paper/README_TECS.md`](../paper/README_TECS.md) | TECS submission notes; item 4 now points to the audit | — | for the wider submission checklist |
 
 ## Where to start
