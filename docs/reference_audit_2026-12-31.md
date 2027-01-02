@@ -1,5 +1,69 @@
 # Heap Memory Safeguard (HMS) reference audit — 2026-12-31 (live, 100% of references)
 
+> **What this page gives you:** a live check of all 21 references in the HMS manuscript (`paper/reference-data.bib` → `paper/main.pdf`) — every record real and verified, 4 metadata fixes with evidence, and a separate list of citation-fit questions for the authors.
+
+## At a glance
+
+| Metric | Value | Source |
+|---|---|---|
+| 📚 References checked | **21 / 21 (100%)** (all `@article`) | §1 Audit summary |
+| ✅ Real, existing, matching records | **21** | §1 |
+| ✅ Verified exact, no change | **17** (산출) (9 plain + 8 with a style note) | counted from §4 rows |
+| 🛠️ Fixed | **4** entries (1 metadata completed, 3 titles) | §1, §3 |
+| ❌ Fabricated · retracted | **0 · 0** | §1 |
+| 🔗 DOIs / URLs added | **0** (all 21 already resolve) | §1 |
+| 📄 Rebuilt PDF | **22** pages (unchanged), 0 errors, BibTeX warnings 1 → 0 | §1, §5 |
+| 🔍 Discrepancies examined, kept unchanged | **6** (산출) | counted from §6 rows |
+| ⚠️ Author-decision notes (citation fit) | **7** (산출) | counted from §7 list |
+
+> [!NOTE]
+> Values marked (산출) were counted directly from this file's own rows (§4, §6 tables; §7 list); every other value is quoted from §1–§5. Audit date 2026-12-31 (KST).
+
+### Verification outcome by category
+
+```mermaid
+pie showData title Outcome of the 21 references (counted from §4 rows)
+    "Verified exact" : 9
+    "Verified exact - with style note" : 8
+    "Fixed - metadata completed" : 1
+    "Fixed - title corrected" : 3
+```
+
+### Sources used per entry
+
+```mermaid
+xychart-beta
+    title "Entries checked per verification source (from §2 table)"
+    x-axis [ "Crossref REST", "OpenAlex", "doi.org", "IEEE Xplore / CSDL" ]
+    y-axis "Entries" 0 --> 22
+    bar [21, 21, 21, 9]
+```
+
+### How the audit was run
+
+```mermaid
+flowchart LR
+    A["21 entries<br/>paper/reference-data.bib"] --> B["Crossref REST<br/>IEEE-deposited metadata"]
+    B --> C["OpenAlex<br/>independent cross-check"]
+    C --> D["doi.org HEAD<br/>302 to IEEE Xplore"]
+    D --> E["IEEE Xplore / CSDL pages<br/>contested fields"]
+    E --> F{"Confirmed error?"}
+    F -- "4 entries" --> G["§3 corrections"]
+    F -- "6 observations" --> H["§6 resolved without change"]
+    G --> I["Rebuild with tectonic<br/>22 pages, body text identical"]
+    H --> I
+    I --> J["§7 citation-fit notes<br/>for the authors"]
+```
+
+> [!WARNING]
+> §7 is not about record accuracy: it lists 7 places where the cited paper may not support the sentence it is attached to (e.g. `TC_10045641` cited 11 times as a runtime GC technique). These were deliberately not edited and need an author decision.
+
+> [!TIP]
+> The full 21-row verification table in §4 is folded — expand it, or search for the bib key.
+
+---
+
+
 **Paper**: ACM TECS (`acmart`, `acmsmall`, review) submission manuscript, "Heap Memory Safeguard for Garbage Collection and Memory Management on Mobile Devices" (`paper/main.tex` + `001_title.tex` … `085_conclusion.tex`).
 **Repository**: `leemgs/heap-memory-safeguard`, branch `main` (pre-audit HEAD `e06ffc948ee3e0e575d54522c54112b455b3aed0`).
 **Bibliography audited**: `paper/reference-data.bib` — the only bibliography used by `paper/main.tex` via `\bibliography{reference-data}` (no `\bibitem` lists or appendix references exist in any `.tex` file).
@@ -61,6 +125,10 @@ No experimental number, claim, citation placement or unrelated prose was touched
 
 ## 4. Complete verification table (all 21 references)
 
+<details>
+<summary>Full verification table — all 21 references, one row per reference</summary>
+
+
 Every row was verified live on 2026-12-31. "verified (exact)" = title, authors, year, journal, volume/issue, pages and DOI/URL all match the cited record. IEEE doc = target of the `doi.org` 302 redirect (`ieeexplore.ieee.org/document/<id>/`). All OpenAlex records report `is_retracted = false`; Crossref returns no `update-to`/retraction relation for any DOI.
 
 | # | Bib key | Type | Venue (year) | Verification source & ID | Link | Status |
@@ -88,6 +156,9 @@ Every row was verified live on 2026-12-31. "verified (exact)" = title, authors, 
 | 21 | `TC_9513533` | article | IEEE Trans. Comput. 66(7), 2017, 1188–1199 | Crossref `10.1109/TC.2017.2664838` + IEEE doc 7843601 + OpenAlex W2586080536 | https://doi.org/10.1109/TC.2017.2664838 | verified (exact) |
 
 Reference list rendering (PDF pp. 21–22): `[1]`–`[21]` in the order above, every entry with a live `https://doi.org/…` link.
+
+</details>
+
 
 ## 5. Build verification
 
